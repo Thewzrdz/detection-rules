@@ -1,0 +1,72 @@
+name: Sentinel table selection for this repository
+priority: 5
+# Runs before the azure_monitor pipeline (priority 10). It picks the Log Analytics
+# table for the logsources the stock pipeline does not map, and it stops rules
+# that have no honest KQL target instead of letting the stock pipeline guess.
+transformations:
+  - id: table_officeactivity
+    type: set_state
+    key: query_table
+    val: OfficeActivity
+    rule_conditions:
+      - type: logsource
+        product: m365
+        service: exchange
+  - id: table_auditlogs
+    type: set_state
+    key: query_table
+    val: AuditLogs
+    rule_conditions:
+      - type: logsource
+        product: azure
+        service: auditlogs
+  - id: table_signinlogs
+    type: set_state
+    key: query_table
+    val: SigninLogs
+    rule_conditions:
+      - type: logsource
+        product: azure
+        service: signinlogs
+  - id: table_securityevent
+    type: set_state
+    key: query_table
+    val: SecurityEvent
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: security
+  - id: securityevent_fields
+    type: field_name_mapping
+    mapping:
+      Provider_Name: EventSourceName
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: security
+  - id: no_linux_table
+    type: rule_failure
+    message: "No Log Analytics table is mapped for Linux log sources in this repository (the stock pipeline would pick the Windows SecurityEvent table, which is wrong)."
+    rule_conditions:
+      - type: logsource
+        product: linux
+  - id: no_webserver_table
+    type: rule_failure
+    message: "No Log Analytics table is mapped for the webserver category in this repository."
+    rule_conditions:
+      - type: logsource
+        category: webserver
+  - id: no_windows_system_table
+    type: rule_failure
+    message: "No Log Analytics table is mapped for the Windows System log in this repository (Windows System events reach Sentinel in the Event table, where fields such as ImagePath are inside EventData)."
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: system
+  - id: no_process_access_table
+    type: rule_failure
+    message: "No Log Analytics table is mapped for Sysmon process_access events in this repository."
+    rule_conditions:
+      - type: logsource
+        product: windows
+        category: process_access

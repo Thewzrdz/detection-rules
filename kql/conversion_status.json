@@ -1,0 +1,50 @@
+{
+  "entra_security_info_registered": {
+    "converted": true
+  },
+  "entra_signin_legacy_auth_success": {
+    "converted": true
+  },
+  "lnx_cron_modified_by_web_user": {
+    "converted": false,
+    "error": "No Log Analytics table is mapped for Linux log sources in this repository (the stock pipeline would pick the Windows SecurityEvent table, which is wrong)."
+  },
+  "lnx_php_file_created_in_wp_uploads": {
+    "converted": false,
+    "error": "No Log Analytics table is mapped for Linux log sources in this repository (the stock pipeline would pick the Windows SecurityEvent table, which is wrong)."
+  },
+  "lnx_webserver_spawns_shell": {
+    "converted": false,
+    "error": "No Log Analytics table is mapped for Linux log sources in this repository (the stock pipeline would pick the Windows SecurityEvent table, which is wrong)."
+  },
+  "m365_inbox_rule_delete_or_hide": {
+    "converted": true
+  },
+  "m365_inbox_rule_forward_redirect": {
+    "converted": true
+  },
+  "m365_mailbox_forwarding_configured": {
+    "converted": true
+  },
+  "web_post_to_php_in_wp_uploads": {
+    "converted": false,
+    "error": "No Log Analytics table is mapped for the webserver category in this repository."
+  },
+  "win_lsass_access_suspicious_rights": {
+    "converted": false,
+    "error": "No Log Analytics table is mapped for Sysmon process_access events in this repository."
+  },
+  "win_powershell_encoded_command": {
+    "converted": true
+  },
+  "win_schtasks_create_suspicious_action": {
+    "converted": true
+  },
+  "win_security_log_cleared": {
+    "converted": true
+  },
+  "win_service_installed_user_writable_path": {
+    "converted": false,
+    "error": "No Log Analytics table is mapped for the Windows System log in this repository (Windows System events reach Sentinel in the Event table, where fields such as ImagePath are inside EventData)."
+  }
+}
