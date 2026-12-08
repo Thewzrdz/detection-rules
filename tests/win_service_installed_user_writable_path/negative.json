@@ -1,0 +1,38 @@
+[
+  {
+    "EventID": 7045,
+    "Provider_Name": "Service Control Manager",
+    "Channel": "System",
+    "Computer": "WS01.contoso.com",
+    "TimeCreated": "2026-12-08 14:20:05",
+    "ServiceName": "Contoso Agent",
+    "ImagePath": "\"C:\\Program Files\\Contoso Agent\\agent.exe\" --service",
+    "ServiceType": "user mode service",
+    "StartType": "auto start",
+    "AccountName": "LocalSystem"
+  },
+  {
+    "EventID": 7045,
+    "Provider_Name": "Service Control Manager",
+    "Channel": "System",
+    "Computer": "WS01.contoso.com",
+    "TimeCreated": "2026-12-08 14:20:05",
+    "ServiceName": "Spooler",
+    "ImagePath": "C:\\Windows\\System32\\spoolsv.exe",
+    "ServiceType": "user mode service",
+    "StartType": "auto start",
+    "AccountName": "LocalSystem"
+  },
+  {
+    "EventID": 7036,
+    "Provider_Name": "Service Control Manager",
+    "Channel": "System",
+    "Computer": "WS01.contoso.com",
+    "TimeCreated": "2026-12-08 14:20:05",
+    "ServiceName": "x",
+    "ImagePath": "C:\\Users\\alex.example\\AppData\\Local\\Temp\\upd.exe",
+    "ServiceType": "user mode service",
+    "StartType": "auto start",
+    "AccountName": "LocalSystem"
+  }
+]

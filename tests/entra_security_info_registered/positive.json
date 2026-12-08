@@ -1,0 +1,22 @@
+[
+  {
+    "TimeGenerated": "2026-12-08T14:12:09Z",
+    "OperationName": "User registered security info",
+    "Category": "UserManagement",
+    "ResultType": "Success",
+    "LoggedByService": "Authentication Methods",
+    "InitiatedBy": "{\"user\":{\"userPrincipalName\":\"alex.rivera@contoso.com\",\"ipAddress\":\"203.0.113.45\"}}",
+    "TargetResources": "[{\"type\":\"User\",\"userPrincipalName\":\"alex.rivera@contoso.com\"}]",
+    "CorrelationId": "11111111-2222-4333-8444-555555555555"
+  },
+  {
+    "TimeGenerated": "2026-12-08T16:00:00Z",
+    "OperationName": "Admin registered security info",
+    "Category": "UserManagement",
+    "ResultType": "Success",
+    "LoggedByService": "Authentication Methods",
+    "InitiatedBy": "{\"user\":{\"userPrincipalName\":\"alex.rivera@contoso.com\",\"ipAddress\":\"203.0.113.45\"}}",
+    "TargetResources": "[{\"type\":\"User\",\"userPrincipalName\":\"alex.rivera@contoso.com\"}]",
+    "CorrelationId": "11111111-2222-4333-8444-555555555555"
+  }
+]

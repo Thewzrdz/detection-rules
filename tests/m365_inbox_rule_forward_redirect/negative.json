@@ -1,0 +1,35 @@
+[
+  {
+    "TimeGenerated": "2026-12-08T14:03:11Z",
+    "RecordType": "ExchangeAdmin",
+    "OfficeWorkload": "Exchange",
+    "Operation": "New-InboxRule",
+    "UserId": "alex.rivera@contoso.com",
+    "ClientIP": "203.0.113.45",
+    "OfficeObjectId": "alex.rivera@contoso.com",
+    "ResultStatus": "True",
+    "Parameters": "[{\"Name\":\"Name\",\"Value\":\"Move newsletters\"},{\"Name\":\"From\",\"Value\":\"news@example.com\"},{\"Name\":\"MoveToFolder\",\"Value\":\"alex.rivera@contoso.com:\\\\Newsletters\"}]"
+  },
+  {
+    "TimeGenerated": "2026-12-08T14:03:11Z",
+    "RecordType": "ExchangeAdmin",
+    "OfficeWorkload": "Exchange",
+    "Operation": "Set-Mailbox",
+    "UserId": "alex.rivera@contoso.com",
+    "ClientIP": "203.0.113.45",
+    "OfficeObjectId": "alex.rivera@contoso.com",
+    "ResultStatus": "True",
+    "Parameters": "[{\"Name\":\"Identity\",\"Value\":\"alex.rivera\"},{\"Name\":\"ForwardingSmtpAddress\",\"Value\":\"smtp:sam.vendor@example.com\"}]"
+  },
+  {
+    "TimeGenerated": "2026-12-08T14:03:11Z",
+    "RecordType": "ExchangeAdmin",
+    "OfficeWorkload": "Exchange",
+    "Operation": "New-InboxRule",
+    "UserId": "alex.rivera@contoso.com",
+    "ClientIP": "203.0.113.45",
+    "OfficeObjectId": "alex.rivera@contoso.com",
+    "ResultStatus": "True",
+    "Parameters": "[{\"Name\":\"Name\",\"Value\":\"Forwarding notes\"},{\"Name\":\"SubjectContainsWords\",\"Value\":\"ForwardTo review\"}]"
+  }
+]

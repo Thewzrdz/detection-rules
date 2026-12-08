@@ -1,0 +1,38 @@
+[
+  {
+    "EventID": 1,
+    "Provider_Name": "Linux-Sysmon",
+    "Computer": "web01.example.com",
+    "UtcTime": "2026-12-08 14:03:11.482",
+    "ProcessGuid": "{6adcae95-5508-5a45-8e9b-309068be00c7}",
+    "ProcessId": "21874",
+    "Image": "/usr/bin/crontab",
+    "CommandLine": "crontab -",
+    "CurrentDirectory": "/var/www/html/wp-content/uploads/2026/12",
+    "User": "www-data",
+    "LogonId": "33",
+    "TerminalSessionId": "0",
+    "ParentProcessId": "1190",
+    "ParentImage": "/bin/sh",
+    "ParentCommandLine": "sh -c 'echo ... | crontab -'",
+    "ParentUser": "www-data"
+  },
+  {
+    "EventID": 1,
+    "Provider_Name": "Linux-Sysmon",
+    "Computer": "web01.example.com",
+    "UtcTime": "2026-12-08 14:03:11.482",
+    "ProcessGuid": "{d7c2dc63-e3ec-5fc2-8bc6-05252edaccf1}",
+    "ProcessId": "21874",
+    "Image": "/usr/bin/crontab",
+    "CommandLine": "crontab /tmp/c",
+    "CurrentDirectory": "/var/www/html/wp-content/uploads/2026/12",
+    "User": "apache",
+    "LogonId": "33",
+    "TerminalSessionId": "0",
+    "ParentProcessId": "1190",
+    "ParentImage": "/usr/sbin/apache2",
+    "ParentCommandLine": "/usr/sbin/apache2",
+    "ParentUser": "apache"
+  }
+]

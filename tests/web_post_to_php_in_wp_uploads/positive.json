@@ -1,0 +1,22 @@
+[
+  {
+    "time": "2026-12-08T14:03:11Z",
+    "c-ip": "198.51.100.23",
+    "cs-method": "POST",
+    "c-uri": "/wp-content/uploads/2026/12/cache.php",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64)",
+    "cs-referer": "-",
+    "cs-host": "www.example.com"
+  },
+  {
+    "time": "2026-12-08T14:03:11Z",
+    "c-ip": "203.0.113.9",
+    "cs-method": "POST",
+    "c-uri": "/wp-content/uploads/.x/up.php?a=1",
+    "sc-status": 200,
+    "cs-user-agent": "Mozilla/5.0 (X11; Linux x86_64)",
+    "cs-referer": "-",
+    "cs-host": "www.example.com"
+  }
+]

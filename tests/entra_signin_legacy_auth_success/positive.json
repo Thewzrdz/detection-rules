@@ -1,0 +1,38 @@
+[
+  {
+    "TimeGenerated": "2026-12-08T14:01:50Z",
+    "UserPrincipalName": "alex.rivera@contoso.com",
+    "UserDisplayName": "Alex Rivera",
+    "IPAddress": "203.0.113.45",
+    "AppDisplayName": "Exchange Online",
+    "ClientAppUsed": "IMAP4",
+    "ResultType": "0",
+    "ResultDescription": "",
+    "ConditionalAccessStatus": "notApplied",
+    "CorrelationId": "66666666-7777-4888-9999-000000000000"
+  },
+  {
+    "TimeGenerated": "2026-12-08T14:20:00Z",
+    "UserPrincipalName": "alex.rivera@contoso.com",
+    "UserDisplayName": "Alex Rivera",
+    "IPAddress": "198.51.100.77",
+    "AppDisplayName": "Exchange Online",
+    "ClientAppUsed": "Authenticated SMTP",
+    "ResultType": "0",
+    "ResultDescription": "",
+    "ConditionalAccessStatus": "notApplied",
+    "CorrelationId": "66666666-7777-4888-9999-000000000000"
+  },
+  {
+    "TimeGenerated": "2026-12-08T14:30:00Z",
+    "UserPrincipalName": "alex.rivera@contoso.com",
+    "UserDisplayName": "Alex Rivera",
+    "IPAddress": "203.0.113.45",
+    "AppDisplayName": "Exchange Online",
+    "ClientAppUsed": "Exchange ActiveSync",
+    "ResultType": "0",
+    "ResultDescription": "",
+    "ConditionalAccessStatus": "notApplied",
+    "CorrelationId": "66666666-7777-4888-9999-000000000000"
+  }
+]

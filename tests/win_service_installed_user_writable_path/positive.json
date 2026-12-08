@@ -1,0 +1,26 @@
+[
+  {
+    "EventID": 7045,
+    "Provider_Name": "Service Control Manager",
+    "Channel": "System",
+    "Computer": "WS01.contoso.com",
+    "TimeCreated": "2026-12-08 14:20:05",
+    "ServiceName": "UpdaterSvc",
+    "ImagePath": "C:\\Users\\alex.example\\AppData\\Local\\Temp\\upd.exe",
+    "ServiceType": "user mode service",
+    "StartType": "auto start",
+    "AccountName": "LocalSystem"
+  },
+  {
+    "EventID": 7045,
+    "Provider_Name": "Service Control Manager",
+    "Channel": "System",
+    "Computer": "WS01.contoso.com",
+    "TimeCreated": "2026-12-08 14:25:00",
+    "ServiceName": "SyncHelper",
+    "ImagePath": "\"C:\\ProgramData\\SyncHelper\\sync.exe\" --service",
+    "ServiceType": "user mode service",
+    "StartType": "auto start",
+    "AccountName": "LocalSystem"
+  }
+]

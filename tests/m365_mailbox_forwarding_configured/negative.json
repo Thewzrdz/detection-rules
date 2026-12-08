@@ -1,0 +1,24 @@
+[
+  {
+    "TimeGenerated": "2026-12-08T14:03:11Z",
+    "RecordType": "ExchangeAdmin",
+    "OfficeWorkload": "Exchange",
+    "Operation": "Set-Mailbox",
+    "UserId": "admin@contoso.com",
+    "ClientIP": "192.0.2.15",
+    "OfficeObjectId": "alex.rivera@contoso.com",
+    "ResultStatus": "True",
+    "Parameters": "[{\"Name\":\"Identity\",\"Value\":\"alex.rivera\"},{\"Name\":\"ProhibitSendQuota\",\"Value\":\"49 GB\"}]"
+  },
+  {
+    "TimeGenerated": "2026-12-08T14:03:11Z",
+    "RecordType": "ExchangeAdmin",
+    "OfficeWorkload": "Exchange",
+    "Operation": "Get-Mailbox",
+    "UserId": "alex.rivera@contoso.com",
+    "ClientIP": "203.0.113.45",
+    "OfficeObjectId": "alex.rivera@contoso.com",
+    "ResultStatus": "True",
+    "Parameters": "[{\"Name\":\"Identity\",\"Value\":\"alex.rivera\"},{\"Name\":\"ForwardingSmtpAddress\",\"Value\":\"smtp:collect@example.org\"}]"
+  }
+]

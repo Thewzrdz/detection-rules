@@ -1,0 +1,38 @@
+[
+  {
+    "EventID": 1,
+    "Provider_Name": "Linux-Sysmon",
+    "Computer": "web01.example.com",
+    "UtcTime": "2026-12-08 14:03:11.482",
+    "ProcessGuid": "{c7067ff1-6374-52b3-aa7b-c27b0af386a4}",
+    "ProcessId": "21874",
+    "Image": "/usr/bin/dash",
+    "CommandLine": "sh -c id",
+    "CurrentDirectory": "/var/www/html/wp-content/uploads/2026/12",
+    "User": "www-data",
+    "LogonId": "33",
+    "TerminalSessionId": "0",
+    "ParentProcessId": "1190",
+    "ParentImage": "/usr/sbin/apache2",
+    "ParentCommandLine": "/usr/sbin/apache2",
+    "ParentUser": "www-data"
+  },
+  {
+    "EventID": 1,
+    "Provider_Name": "Linux-Sysmon",
+    "Computer": "web01.example.com",
+    "UtcTime": "2026-12-08 14:03:11.482",
+    "ProcessGuid": "{7500ab3f-b3d5-5985-80b6-262cbaea3098}",
+    "ProcessId": "21874",
+    "Image": "/usr/bin/bash",
+    "CommandLine": "bash -c 'uname -a'",
+    "CurrentDirectory": "/var/www/html/wp-content/uploads/2026/12",
+    "User": "www-data",
+    "LogonId": "33",
+    "TerminalSessionId": "0",
+    "ParentProcessId": "1190",
+    "ParentImage": "/usr/sbin/php-fpm8.2",
+    "ParentCommandLine": "php-fpm: pool www",
+    "ParentUser": "www-data"
+  }
+]

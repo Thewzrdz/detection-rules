@@ -1,0 +1,24 @@
+[
+  {
+    "TimeGenerated": "2026-12-08T14:03:11Z",
+    "RecordType": "ExchangeAdmin",
+    "OfficeWorkload": "Exchange",
+    "Operation": "New-InboxRule",
+    "UserId": "alex.rivera@contoso.com",
+    "ClientIP": "203.0.113.45",
+    "OfficeObjectId": "alex.rivera@contoso.com",
+    "ResultStatus": "True",
+    "Parameters": "[{\"Name\":\"Name\",\"Value\":\".\"},{\"Name\":\"SubjectOrBodyContainsWords\",\"Value\":\"invoice;payment;wire\"},{\"Name\":\"DeleteMessage\",\"Value\":\"True\"},{\"Name\":\"StopProcessingRules\",\"Value\":\"True\"}]"
+  },
+  {
+    "TimeGenerated": "2026-12-08T14:09:02Z",
+    "RecordType": "ExchangeAdmin",
+    "OfficeWorkload": "Exchange",
+    "Operation": "New-InboxRule",
+    "UserId": "alex.rivera@contoso.com",
+    "ClientIP": "203.0.113.45",
+    "OfficeObjectId": "alex.rivera@contoso.com",
+    "ResultStatus": "True",
+    "Parameters": "[{\"Name\":\"Name\",\"Value\":\"  \"},{\"Name\":\"From\",\"Value\":\"it-security@contoso.com\"},{\"Name\":\"MoveToFolder\",\"Value\":\"alex.rivera@contoso.com:\\\\RSS Subscriptions\"},{\"Name\":\"MarkAsRead\",\"Value\":\"True\"}]"
+  }
+]

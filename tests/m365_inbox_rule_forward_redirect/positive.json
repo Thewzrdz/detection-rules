@@ -1,0 +1,24 @@
+[
+  {
+    "TimeGenerated": "2026-12-08T14:03:11Z",
+    "RecordType": "ExchangeAdmin",
+    "OfficeWorkload": "Exchange",
+    "Operation": "New-InboxRule",
+    "UserId": "alex.rivera@contoso.com",
+    "ClientIP": "203.0.113.45",
+    "OfficeObjectId": "alex.rivera@contoso.com",
+    "ResultStatus": "True",
+    "Parameters": "[{\"Name\":\"Name\",\"Value\":\".\"},{\"Name\":\"ForwardTo\",\"Value\":\"\\\"Sam Vendor\\\" <sam.vendor@example.com>\"},{\"Name\":\"StopProcessingRules\",\"Value\":\"True\"}]"
+  },
+  {
+    "TimeGenerated": "2026-12-08T14:07:40Z",
+    "RecordType": "ExchangeAdmin",
+    "OfficeWorkload": "Exchange",
+    "Operation": "Set-InboxRule",
+    "UserId": "alex.rivera@contoso.com",
+    "ClientIP": "203.0.113.45",
+    "OfficeObjectId": "alex.rivera@contoso.com",
+    "ResultStatus": "True",
+    "Parameters": "[{\"Name\":\"Identity\",\"Value\":\"alex.rivera@contoso.com\\\\1234\"},{\"Name\":\"RedirectTo\",\"Value\":\"accounts@example.net\"}]"
+  }
+]
