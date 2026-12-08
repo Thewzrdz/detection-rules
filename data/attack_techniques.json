@@ -1,0 +1,112 @@
+{
+  "attack_version": "20.1",
+  "techniques": {
+    "T1003.001": {
+      "attack_version": "20.1",
+      "name": "LSASS Memory",
+      "parent": "OS Credential Dumping",
+      "tactics": [
+        "lateral-movement",
+        "credential-access"
+      ]
+    },
+    "T1053.003": {
+      "attack_version": "20.1",
+      "name": "Cron",
+      "parent": "Scheduled Task/Job",
+      "tactics": [
+        "persistence",
+        "execution",
+        "privilege-escalation"
+      ]
+    },
+    "T1053.005": {
+      "attack_version": "20.1",
+      "name": "Scheduled Task",
+      "parent": "Scheduled Task/Job",
+      "tactics": [
+        "execution",
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1059.001": {
+      "attack_version": "20.1",
+      "name": "PowerShell",
+      "parent": "Command and Scripting Interpreter",
+      "tactics": [
+        "execution"
+      ]
+    },
+    "T1059.004": {
+      "attack_version": "20.1",
+      "name": "Unix Shell",
+      "parent": "Command and Scripting Interpreter",
+      "tactics": [
+        "execution"
+      ]
+    },
+    "T1078.004": {
+      "attack_version": "20.1",
+      "name": "Cloud Accounts",
+      "parent": "Valid Accounts",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "privilege-escalation",
+        "initial-access"
+      ]
+    },
+    "T1114.003": {
+      "attack_version": "20.1",
+      "name": "Email Forwarding Rule",
+      "parent": "Email Collection",
+      "tactics": [
+        "collection"
+      ]
+    },
+    "T1505.003": {
+      "attack_version": "20.1",
+      "name": "Web Shell",
+      "parent": "Server Software Component",
+      "tactics": [
+        "persistence"
+      ]
+    },
+    "T1543.003": {
+      "attack_version": "20.1",
+      "name": "Windows Service",
+      "parent": "Create or Modify System Process",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ]
+    },
+    "T1556.006": {
+      "attack_version": "20.1",
+      "name": "Multi-Factor Authentication",
+      "parent": "Modify Authentication Process",
+      "tactics": [
+        "defense-impairment",
+        "persistence",
+        "credential-access"
+      ]
+    },
+    "T1564.008": {
+      "attack_version": "20.1",
+      "name": "Email Hiding Rules",
+      "parent": "Hide Artifacts",
+      "tactics": [
+        "stealth"
+      ]
+    },
+    "T1685.005": {
+      "attack_version": "20.1",
+      "name": "Clear Windows Event Logs",
+      "parent": "Disable or Modify Tools",
+      "tactics": [
+        "defense-impairment"
+      ]
+    }
+  }
+}
