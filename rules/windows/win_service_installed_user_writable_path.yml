@@ -1,0 +1,33 @@
+title: New Windows Service Installed From User-Writable Path
+id: e9ab7cee-d1f9-426a-8939-daa86fe29e88
+status: experimental
+description: |
+    Detects a new service (System log, Service Control Manager event 7045) whose
+    image path is in a user profile, ProgramData or a Temp folder. Legitimate
+    services are normally installed under Program Files or Windows. Attackers
+    install services from writable folders to get persistence or to run as SYSTEM.
+references:
+    - https://attack.mitre.org/techniques/T1543/003/
+    - https://learn.microsoft.com/en-us/windows/win32/services/service-control-manager
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7045
+        ImagePath|contains:
+            - ':\Users\'
+            - ':\ProgramData\'
+            - '\AppData\'
+            - '\Temp\'
+    condition: selection
+falsepositives:
+    - Installers and updaters that run a temporary service from a Temp folder
+    - Portable or per-user software that registers a service from the user profile
+level: medium

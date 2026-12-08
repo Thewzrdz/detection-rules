@@ -1,0 +1,48 @@
+title: Process Opens LSASS With Memory Read Access
+id: f823e67e-358e-45aa-a5f5-e6470e7f7bd0
+status: experimental
+description: |
+    Detects a process opening lsass.exe with access rights that allow reading
+    its memory (Sysmon event 10, ProcessAccess), or procdump being the source
+    process. Credential dumping tools read LSASS memory to get password hashes
+    and tickets. The access masks are combinations of PROCESS_VM_READ,
+    PROCESS_QUERY_INFORMATION, PROCESS_QUERY_LIMITED_INFORMATION and
+    PROCESS_ALL_ACCESS. Security products and some system components also open
+    LSASS, so the two filters below are a starting point and need local tuning.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+    - https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/procdump
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_access
+    product: windows
+detection:
+    selection_target:
+        TargetImage|endswith: '\lsass.exe'
+    selection_access:
+        GrantedAccess:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x143a'
+            - '0x1fffff'
+    selection_tool:
+        SourceImage|endswith:
+            - '\procdump.exe'
+            - '\procdump64.exe'
+    filter_defender:
+        SourceImage|startswith: 'C:\ProgramData\Microsoft\Windows Defender\'
+        SourceImage|endswith: '\MsMpEng.exe'
+    filter_wmi:
+        SourceImage: 'C:\Windows\System32\wbem\WmiPrvSE.exe'
+    condition: selection_target and (selection_access or selection_tool) and not 1 of filter_*
+falsepositives:
+    - Endpoint protection, backup and monitoring agents that read LSASS
+    - Legitimate use of procdump by administrators for troubleshooting
+level: high

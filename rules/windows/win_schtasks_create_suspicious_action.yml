@@ -1,0 +1,49 @@
+title: Scheduled Task Created With Suspicious Action
+id: d201e3f1-8088-4faf-aac9-83455bd80add
+status: experimental
+description: |
+    Detects schtasks.exe creating a task whose command line points to a script
+    interpreter, a LOLBin, a download URL or a user-writable folder. Attackers
+    use scheduled tasks to persist and to run payloads on a timer.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+    - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks
+    - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_image:
+        Image|endswith: '\schtasks.exe'
+    selection_create:
+        CommandLine|contains:
+            - ' /create '
+            - ' -create '
+    selection_action:
+        CommandLine|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'cmd /c'
+            - 'cmd.exe /c'
+            - 'mshta'
+            - 'wscript'
+            - 'cscript'
+            - 'rundll32'
+            - 'regsvr32'
+            - 'http://'
+            - 'https://'
+            - '\AppData\'
+            - '\Temp\'
+            - '\ProgramData\'
+            - '\Users\Public\'
+    condition: selection_image and selection_create and selection_action
+falsepositives:
+    - Administrators scheduling PowerShell maintenance scripts
+    - Software installers that register update tasks from ProgramData
+level: medium
