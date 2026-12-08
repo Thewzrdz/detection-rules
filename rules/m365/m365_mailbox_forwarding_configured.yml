@@ -1,0 +1,31 @@
+title: Exchange Online Mailbox Forwarding Address Configured
+id: 566630a4-21d7-4b40-a895-0b3c7235847a
+status: experimental
+description: |
+    Detects Set-Mailbox being used to set ForwardingSmtpAddress or
+    ForwardingAddress. Mailbox-level forwarding is another way to copy all
+    incoming mail to an outside address after an account takeover. The rule does
+    not check whether the target is external.
+references:
+    - https://attack.mitre.org/techniques/T1114/003/
+    - https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailbox?view=exchange-ps
+    - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.collection
+    - attack.t1114.003
+logsource:
+    product: m365
+    service: exchange
+detection:
+    selection_operation:
+        Operation: 'Set-Mailbox'
+    selection_forwarding:
+        Parameters|contains:
+            - '"ForwardingSmtpAddress"'
+            - '"ForwardingAddress"'
+    condition: selection_operation and selection_forwarding
+falsepositives:
+    - Administrators setting forwarding for a leaver or a shared mailbox
+level: medium

@@ -1,0 +1,39 @@
+title: Exchange Online Inbox Rule Deletes or Hides Messages
+id: a05c3aee-b591-4131-a843-bd0ecb463e5e
+status: experimental
+description: |
+    Detects an Exchange Online inbox rule that deletes messages or moves them to
+    folders users rarely open (RSS Feeds, RSS Subscriptions, Conversation
+    History). In business email compromise, attackers use such rules to hide
+    replies, bounce messages and security alerts from the mailbox owner.
+references:
+    - https://attack.mitre.org/techniques/T1564/008/
+    - https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps
+    - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.stealth
+    - attack.t1564.008
+logsource:
+    product: m365
+    service: exchange
+detection:
+    selection_operation:
+        Operation:
+            - 'New-InboxRule'
+            - 'Set-InboxRule'
+    selection_delete:
+        Parameters|contains: '"DeleteMessage","Value":"True"'
+    selection_move_param:
+        Parameters|contains: '"MoveToFolder"'
+    selection_move_folder:
+        Parameters|contains:
+            - 'RSS Feeds'
+            - 'RSS Subscriptions'
+            - 'Conversation History'
+    condition: selection_operation and (selection_delete or (selection_move_param and selection_move_folder))
+falsepositives:
+    - Users who auto-delete newsletters or notification mail with a rule
+    - Rules created by mail hygiene or archiving tools
+level: medium

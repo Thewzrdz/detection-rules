@@ -1,0 +1,37 @@
+title: Exchange Online Inbox Rule Forwards or Redirects Mail
+id: c8265608-4e7b-4a26-af67-a26ec072c3af
+status: experimental
+description: |
+    Detects creation or change of an Exchange Online inbox rule that forwards,
+    redirects or forwards as attachment. After a mailbox takeover, attackers
+    often add such a rule to keep reading mail or to watch a payment thread.
+    The rule cannot tell internal from external recipients, so review the
+    recipient in the Parameters value. Rules created through an Outlook client
+    are logged as UpdateInboxRules and are not covered here.
+references:
+    - https://attack.mitre.org/techniques/T1114/003/
+    - https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps
+    - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.collection
+    - attack.t1114.003
+logsource:
+    product: m365
+    service: exchange
+detection:
+    selection_operation:
+        Operation:
+            - 'New-InboxRule'
+            - 'Set-InboxRule'
+    selection_forward:
+        Parameters|contains:
+            - '"ForwardTo"'
+            - '"RedirectTo"'
+            - '"ForwardAsAttachmentTo"'
+    condition: selection_operation and selection_forward
+falsepositives:
+    - Users who forward mail to a colleague or a delegate on purpose
+    - Shared mailbox or helpdesk workflows that forward to another internal mailbox
+level: medium

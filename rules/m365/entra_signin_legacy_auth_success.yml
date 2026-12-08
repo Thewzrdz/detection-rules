@@ -1,0 +1,36 @@
+title: Successful Entra ID Sign-in Using Legacy Authentication Client
+id: fc14435d-9712-4fee-a9b5-e718d12670f1
+status: experimental
+description: |
+    Detects a successful sign-in from a legacy authentication client such as
+    IMAP, POP3, SMTP or Exchange ActiveSync. Legacy protocols cannot do MFA, so
+    a password stolen by phishing or spray can still be used through them even
+    when MFA is on for the account. In a tenant that blocks legacy
+    authentication, any hit means the block has a gap.
+references:
+    - https://attack.mitre.org/techniques/T1078/004/
+    - https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication
+    - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.initial-access
+    - attack.t1078.004
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    selection:
+        ResultType: 0
+        ClientAppUsed:
+            - 'IMAP4'
+            - 'POP3'
+            - 'SMTP'
+            - 'Authenticated SMTP'
+            - 'Exchange ActiveSync'
+            - 'Other clients'
+    condition: selection
+falsepositives:
+    - Scanners, printers and old line-of-business applications that still use basic authentication
+    - Mobile devices using Exchange ActiveSync
+level: medium
