@@ -1,0 +1,30 @@
+title: Crontab Run by Web Server User
+id: facbf74a-27d6-49ae-9b28-77cea2d8cbd6
+status: experimental
+description: |
+    Detects the crontab binary being run by an account that normally runs a web
+    server (www-data, apache, nginx), using Sysmon for Linux process creation
+    events. A compromised web application can use this to install a cron job
+    and keep access after the webshell is removed.
+references:
+    - https://attack.mitre.org/techniques/T1053/003/
+    - https://github.com/microsoft/SysmonForLinux
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.t1053.003
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|endswith: '/crontab'
+        User:
+            - 'www-data'
+            - 'apache'
+            - 'nginx'
+    condition: selection
+falsepositives:
+    - Hosting panels that manage cron jobs for a site under the web user
+level: high

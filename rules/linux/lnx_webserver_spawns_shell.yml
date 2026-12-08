@@ -1,0 +1,39 @@
+title: Web Server Process Spawns a Shell
+id: 25a9056f-e62c-4511-b0f3-db58bfb061d0
+status: experimental
+description: |
+    Detects a shell started by a web server or PHP-FPM process, using Sysmon for
+    Linux process creation events. A web server rarely needs a shell. A child
+    shell is typical of a webshell or of command injection in a web application.
+references:
+    - https://attack.mitre.org/techniques/T1505/003/
+    - https://attack.mitre.org/techniques/T1059/004/
+    - https://github.com/microsoft/SysmonForLinux
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        ParentImage|contains:
+            - '/apache2'
+            - '/httpd'
+            - '/nginx'
+            - '/php-fpm'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/zsh'
+    condition: selection_parent and selection_child
+falsepositives:
+    - PHP code that calls system(), exec() or shell_exec() for image tools or backups
+    - Admin tools run through a web panel
+level: medium

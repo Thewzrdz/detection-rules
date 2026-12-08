@@ -1,0 +1,32 @@
+title: POST Request to PHP File in WordPress Uploads Directory
+id: 33edcf03-2e7e-4e4c-9093-b28752467537
+status: experimental
+description: |
+    Detects a successful POST request to a PHP file under wp-content/uploads in
+    web server access logs. Webshells are commonly driven by POST requests, and
+    legitimate sites have no reason to run PHP from the uploads folder. Field
+    names follow the Sigma web server taxonomy (c-uri, cs-method, sc-status).
+    An Apache combined log needs a parser that maps the request line and status
+    to these names.
+references:
+    - https://attack.mitre.org/techniques/T1505/003/
+    - https://sigmahq.io/docs/basics/log-sources.html
+    - https://httpd.apache.org/docs/2.4/logs.html
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-method: 'POST'
+        c-uri|contains|all:
+            - '/wp-content/uploads/'
+            - '.php'
+        sc-status: 200
+    condition: selection
+falsepositives:
+    - Plugins that keep an executable PHP endpoint in uploads
+level: high

@@ -1,0 +1,37 @@
+title: PHP File Created in WordPress Uploads Directory
+id: 6aba310d-eb0b-4b79-93d7-aedbd34a5358
+status: experimental
+description: |
+    Detects creation of a PHP file under wp-content/uploads, seen in auditd PATH
+    records. The uploads directory is for media, and WordPress does not need to
+    run PHP from it. Webshells dropped through a vulnerable plugin or theme
+    often land here. The host needs an auditd watch on the web root, for
+    example: auditctl -w /var/www -p wa -k webroot_write. The rule only sees
+    names that auditd writes in plain text.
+references:
+    - https://attack.mitre.org/techniques/T1505/003/
+    - https://developer.wordpress.org/advanced-administration/security/hardening/
+    - https://github.com/linux-audit/audit-documentation
+author: Sebastian Perez
+date: 2026-12-08
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: 'PATH'
+        nametype: 'CREATE'
+        name|contains: '/wp-content/uploads/'
+        name|endswith:
+            - '.php'
+            - '.phtml'
+            - '.phar'
+            - '.php5'
+    condition: selection
+falsepositives:
+    - Plugins that store generated PHP, such as cache or configuration files, in uploads
+    - Site migration or restore from backup
+level: high
