@@ -6,6 +6,16 @@ Sigma detection rules for a SOC analyst portfolio. The rules are mapped to MITRE
 
 I am Sebastian Perez. I hold CompTIA Security+, Network+, A+ and ITIL 4 Foundation. My background is IT support, networking, a phishing and business email compromise incident in Microsoft 365, a WordPress malware cleanup on a Linux and cPanel host, and CMMC and NIST 800-171 compliance work. The rules follow those areas: Microsoft 365 and Entra ID, Windows endpoints, and Linux web servers running WordPress.
 
+Run the checks (needs git and uv):
+
+```bash
+git clone https://github.com/Thewzrdz/detection-rules.git && cd detection-rules
+uv run --python 3.12 --with-requirements requirements.txt sigma check rules
+uv run --python 3.12 --with-requirements requirements.txt python scripts/run_tests.py
+```
+
+Not built yet: 6 of the 14 rules have no KQL, because the conversion pipeline has no Log Analytics table mapping for their log sources (see `kql/conversion_status.json`). There are no correlation rules. The limits below say what the tests do not show. Security checks and the self-assessment: [SECURITY-AUDIT.md](SECURITY-AUDIT.md).
+
 ## Limits
 
 Read these first.
