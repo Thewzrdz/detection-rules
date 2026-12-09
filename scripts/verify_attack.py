@@ -30,7 +30,8 @@ UA = {"User-Agent": "Mozilla/5.0 (detection-rules verify script)"}
 
 def fetch(path):
     req = urllib.request.Request("https://attack.mitre.org" + path, headers=UA)
-    return urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+    # The scheme and host are fixed above; only the path comes from rule tags.
+    return urllib.request.urlopen(req, timeout=60).read().decode("utf-8")  # nosec B310
 
 
 def slug(name):
