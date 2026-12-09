@@ -47,6 +47,11 @@ def load_events(path):
     return data
 
 
+def quote_ident(name):
+    """Quote an SQLite identifier. Event keys come from test files, so a double quote is doubled."""
+    return '"' + str(name).replace('"', '""') + '"'
+
+
 def evaluate(rule_path, pos, neg):
     """Return (queries, matched_indexes) for the combined event list."""
     collection = SigmaCollection.from_yaml(rule_path.read_text(encoding="utf-8"))
@@ -56,13 +61,15 @@ def evaluate(rule_path, pos, neg):
     events = pos + neg
     columns = sorted({k for ev in events for k in ev})
     con = sqlite3.connect(":memory:")
-    cols = ", ".join(f'"{c}" TEXT COLLATE NOCASE' for c in columns)
-    con.execute(f'CREATE TABLE logs (_idx INTEGER, {cols})')
+    # Identifiers are quoted with quote_ident and every value is a bound parameter.
+    cols = ", ".join(f"{quote_ident(c)} TEXT COLLATE NOCASE" for c in columns)
+    con.execute(f"CREATE TABLE logs (_idx INTEGER, {cols})")
+    names = ", ".join(quote_ident(c) for c in columns)
+    marks = ", ".join("?" for _ in columns)
+    insert = f"INSERT INTO logs (_idx, {names}) VALUES (?, {marks})"  # nosec B608
     for i, ev in enumerate(events):
-        names = ", ".join(f'"{c}"' for c in columns)
-        marks = ", ".join("?" for _ in columns)
         vals = [None if ev.get(c) is None else str(ev[c]) for c in columns]
-        con.execute(f"INSERT INTO logs (_idx, {names}) VALUES (?, {marks})", [i] + vals)
+        con.execute(insert, [i] + vals)
     rows = con.execute(queries[0]).fetchall()
     matched = {r[0] for r in rows}
     con.close()

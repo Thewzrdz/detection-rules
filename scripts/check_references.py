@@ -4,6 +4,7 @@
 Needs network access; not part of CI. Usage: python scripts/check_references.py
 """
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -11,6 +12,13 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = {"User-Agent": "Mozilla/5.0 (detection-rules reference check)"}
+ALLOWED_SCHEMES = {"https"}
+
+
+def is_allowed_url(url):
+    """Only https URLs are fetched. file:, ftp: and other schemes are refused."""
+    parts = urllib.parse.urlsplit(url)
+    return parts.scheme in ALLOWED_SCHEMES and bool(parts.netloc)
 
 
 def main():
@@ -20,8 +28,13 @@ def main():
             urls.setdefault(u, []).append(p.stem)
     bad = 0
     for u in sorted(urls):
+        if not is_allowed_url(u):
+            print("FAIL " + u + " (not an https URL; not fetched)")
+            bad += 1
+            continue
         try:
-            r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60)
+            # The scheme is checked by is_allowed_url above, so file: and custom schemes never reach urlopen.
+            r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60)  # nosec B310
             ok = r.status == 200
             note = "" if r.geturl() == u else f" (redirects to {r.geturl()})"
         except Exception as exc:
