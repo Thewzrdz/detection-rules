@@ -25,7 +25,7 @@ This is a self-assessment carried out by Sebastian Perez with an AI agent, not a
 |---|---|---|
 | Secret scan, full history, all branches | `gitleaks git --redact --log-opts="--all" -v .` | Clean. 9 commits scanned on `main`, no leaks found. 14 commits scanned in CI on this branch, no leaks found. |
 | Env or key files ever committed | `git log --all --pretty=format: --name-only \| sort -u` and a search for `.env`, `.pem`, `.key`, `.p12`, `.pfx`, `id_rsa`, `id_ed25519`, `credentials`, `secret` | Clean. 67 paths in history, none of these. There is no `.env.example`. |
-| Python dependency vulnerabilities | `uvx pip-audit -r requirements.txt --desc` | 1 known vulnerability: diskcache 5.6.3, PYSEC-2026-2447 (pickle deserialization by anyone with write access to the cache directory). diskcache is pulled in by pysigma. No fixed version exists. Open finding 1. |
+| Python dependency vulnerabilities | `uvx pip-audit -r requirements.txt --desc` | pip-audit prints "Found 2 known vulnerabilities in 1 package": two identical rows for diskcache 5.6.3, PYSEC-2026-2447. It is one advisory (pickle deserialization by anyone with write access to the cache directory). diskcache is pulled in by pysigma. No fixed version exists. Open finding 1. |
 | npm audit, govulncheck | Not run | Not applicable: the repository has no JavaScript or Go code. |
 | GitHub Actions pinning | Read `.github/workflows/ci.yml`; resolved each tag with `gh api repos/OWNER/REPO/git/ref/tags/TAG` | Clean. `actions/checkout` is pinned to the full commit SHA of v7.0.1 and `astral-sh/setup-uv` to the full commit SHA of v10.4.2. Both SHAs match the tags. |
 | Workflow analysis | `uvx zizmor --offline .github/workflows` | Clean on `main` and on this branch. |
