@@ -1,5 +1,7 @@
 # detection-rules
 
+[![CI](https://github.com/Thewzrdz/detection-rules/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Thewzrdz/detection-rules/actions/workflows/ci.yml)
+
 Sigma detection rules for a SOC analyst portfolio. The rules are mapped to MITRE ATT&CK. Each rule has a log that should match and a log that should not. A test run checks both.
 
 I am Sebastian Perez. I hold CompTIA Security+, Network+, A+ and ITIL 4 Foundation. My background is IT support, networking, a phishing and business email compromise incident in Microsoft 365, a WordPress malware cleanup on a Linux and cPanel host, and CMMC and NIST 800-171 compliance work. The rules follow those areas: Microsoft 365 and Entra ID, Windows endpoints, and Linux web servers running WordPress.
