@@ -88,6 +88,7 @@ This models attacks on the repository as a software project. It is separate from
 | C | Informational | bandit B310 in `scripts/verify_attack.py`. The URL is always `https://attack.mitre.org` plus a technique path, so it is not exploitable. | `3e9248c`: reviewed and marked with a reasoned `nosec` so bandit can gate CI. |
 | D | Low | `SECURITY.md` asked reporters to use the email address on the GitHub profile instead of a private reporting channel. | `36342cc`: points to GitHub private vulnerability reporting for this repository. |
 | E | Medium | CI ran the rule checks only. There was no secret scan, dependency audit, Python static analysis, YAML lint or workflow analysis. | `5f4f083`: new `security` job on every push and pull request, plus unit tests in the `rules` job. |
+| F | Low | Only direct dependencies were pinned. Transitive dependencies resolved to whatever PyPI served at install time, without hashes (open finding 5 until 2026-12-09). | `8fbc899`, 2026-12-09: `requirements.lock` pins all 29 packages with hashes (`uv pip compile requirements.txt --universal --generate-hashes`). CI installs from it with `uv pip install --require-hashes` and pip-audit reads it. Versions are unchanged. |
 
 ## Findings still open
 
@@ -97,7 +98,6 @@ This models attacks on the repository as a software project. It is separate from
 | 2 | Medium | Private vulnerability reporting is disabled, so the link in `SECURITY.md` does not work yet. `SECURITY.md` gives a fallback. | Repository settings were out of scope for this change. The owner needs to enable it under Settings, Code security. |
 | 3 | Medium | `main` has no branch protection or ruleset, so a failing CI run does not block a merge and history on `main` can be rewritten. | Repository setting; out of scope for this change. |
 | 4 | Low | Commits are not signed. | Needs a signing key set up by the owner. |
-| 5 | Low | Only direct dependencies are pinned. Transitive dependencies resolve to whatever PyPI serves at install time, without hashes. | A lock file with hashes would change how every CI step installs. Left for a separate change. |
 | 6 | Low | sigma-cli is pinned to 3.1.0; PyPI has 4.1.2. pip-audit reports no known vulnerability in 3.1.0. | A major version update may change the KQL output and needs its own review. |
 | 7 | Low | Dependabot alerts are disabled and nothing runs on a schedule, so a new advisory for a pinned package is only seen on the next push. | Repository setting, and a scheduled workflow was left out to keep this change small. |
 
