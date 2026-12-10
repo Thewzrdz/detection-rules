@@ -15,7 +15,7 @@ This is a self-assessment carried out by Sebastian Perez. It is not a third-part
 | bandit | 1.9.4 | Locally with uvx and in CI |
 | yamllint | 1.38.0 | Locally with uvx and in CI |
 | zizmor | 1.33.1 | Locally with uvx and in CI (offline mode) |
-| sigma-cli (`sigma check`) | 3.1.0 | Locally and in CI, from requirements.txt |
+| sigma-cli (`sigma check`) | 3.1.0 | Locally and in CI, from requirements.lock (compiled from requirements.txt) |
 | Python | 3.12.14 locally, 3.12 in CI | uv 0.12.10 |
 | gh | GitHub CLI, used to read repository settings | Locally |
 
