@@ -19,19 +19,26 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
+      - name: Install pinned packages with hash checking
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/venv"
+          VIRTUAL_ENV="$RUNNER_TEMP/venv" uv pip install --require-hashes -r requirements.lock
+          echo "VIRTUAL_ENV=$RUNNER_TEMP/venv" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
       - name: sigma check
-        run: uv run --quiet --python 3.12 --with-requirements requirements.txt sigma check rules
+        run: sigma check rules
 
       - name: Rules against test logs
-        run: uv run --quiet --python 3.12 --with-requirements requirements.txt python scripts/run_tests.py
+        run: python scripts/run_tests.py
 
       - name: Unit tests for the scripts
-        run: uv run --quiet --python 3.12 --with-requirements requirements.txt python -m unittest discover -s scripts -p "test_*.py" -v
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
 
       - name: Regenerate KQL and docs
         run: |
-          uv run --quiet --python 3.12 --with-requirements requirements.txt python scripts/convert.py
-          uv run --quiet --python 3.12 --with-requirements requirements.txt python scripts/gen_docs.py
+          python scripts/convert.py
+          python scripts/gen_docs.py
 
       - name: Fail if generated files are out of date
         run: |
@@ -65,7 +72,7 @@ jobs:
       - name: Dependency vulnerabilities (pip-audit)
         # PYSEC-2026-2447: diskcache 5.6.3, pulled in by pysigma, has no fixed release.
         # It needs write access to the local cache directory. Tracked as an open finding in SECURITY-AUDIT.md.
-        run: uvx --python 3.12 pip-audit==2.10.1 -r requirements.txt --desc --ignore-vuln PYSEC-2026-2447
+        run: uvx --python 3.12 pip-audit==2.10.1 -r requirements.lock --desc --ignore-vuln PYSEC-2026-2447
 
       - name: Python static analysis (bandit, medium and high severity)
         run: uvx bandit==1.9.4 -r scripts --severity-level medium

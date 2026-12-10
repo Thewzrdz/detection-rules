@@ -10,8 +10,8 @@ Run the checks (needs git and uv):
 
 ```bash
 git clone https://github.com/Thewzrdz/detection-rules.git && cd detection-rules
-uv run --python 3.12 --with-requirements requirements.txt sigma check rules
-uv run --python 3.12 --with-requirements requirements.txt python scripts/run_tests.py
+uv run --python 3.12 --with-requirements requirements.lock sigma check rules
+uv run --python 3.12 --with-requirements requirements.lock python scripts/run_tests.py
 ```
 
 Not built yet: 6 of the 14 rules have no KQL, because the conversion pipeline has no Log Analytics table mapping for their log sources (see `kql/conversion_status.json`). There are no correlation rules. The limits below say what the tests do not show. Security checks and the self-assessment: [SECURITY-AUDIT.md](SECURITY-AUDIT.md).
@@ -65,7 +65,8 @@ pipelines/sentinel_tables.yml    pySigma pipeline: picks the Log Analytics table
 data/attack_techniques.json      technique names and tactics, checked against attack.mitre.org
 docs/attack-navigator-layer.json generated ATT&CK Navigator layer
 scripts/                         run_tests, convert, gen_docs, verify_attack, check_references
-requirements.txt                 pinned Python packages
+requirements.txt                 pinned direct Python packages
+requirements.lock                all packages with hashes (uv pip compile --universal --generate-hashes)
 .github/workflows/ci.yml         CI
 ```
 
@@ -75,23 +76,23 @@ You need [uv](https://docs.astral.sh/uv/). Python 3.12 is fetched by uv. I ran t
 
 ```
 # 1. Validate the rules
-uv run --quiet --python 3.12 --with-requirements requirements.txt sigma check rules
+uv run --quiet --python 3.12 --with-requirements requirements.lock sigma check rules
 
 # 2. Evaluate every rule against its positive and negative logs
-uv run --quiet --python 3.12 --with-requirements requirements.txt python scripts/run_tests.py
+uv run --quiet --python 3.12 --with-requirements requirements.lock python scripts/run_tests.py
 
 # 3. Regenerate the KQL, the README tables and the Navigator layer
-uv run --quiet --python 3.12 --with-requirements requirements.txt python scripts/convert.py
-uv run --quiet --python 3.12 --with-requirements requirements.txt python scripts/gen_docs.py
+uv run --quiet --python 3.12 --with-requirements requirements.lock python scripts/convert.py
+uv run --quiet --python 3.12 --with-requirements requirements.lock python scripts/gen_docs.py
 
 # Optional, needs network: check ATT&CK IDs and the reference URLs
-uv run --quiet --python 3.12 --with-requirements requirements.txt python scripts/verify_attack.py
-uv run --quiet --python 3.12 --with-requirements requirements.txt python scripts/check_references.py
+uv run --quiet --python 3.12 --with-requirements requirements.lock python scripts/verify_attack.py
+uv run --quiet --python 3.12 --with-requirements requirements.lock python scripts/check_references.py
 ```
 
 To run one rule: `python scripts/run_tests.py win_security_log_cleared` (inside the same `uv run` prefix).
 
-CI (`.github/workflows/ci.yml`) runs steps 1 to 3 on every push and pull request. It fails if the regenerated files differ from what is committed. The third-party actions are pinned to commit SHAs and the workflow has read-only permissions.
+CI installs from `requirements.lock` with `uv pip install --require-hashes`. CI (`.github/workflows/ci.yml`) runs steps 1 to 3 on every push and pull request. It fails if the regenerated files differ from what is committed. The third-party actions are pinned to commit SHAs and the workflow has read-only permissions.
 
 ## How the tests evaluate the rules
 
