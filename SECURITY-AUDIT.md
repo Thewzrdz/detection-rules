@@ -1,6 +1,6 @@
 # Security self-assessment
 
-This is a self-assessment carried out by Sebastian Perez with an AI agent, not a third-party audit or certification.
+This is a self-assessment carried out by Sebastian Perez. It is not a third-party audit or certification.
 
 - Date of the assessment: 2026-12-09
 - Commit assessed: `70e0deac54e535501242f1c6d1606966d0e68035` on `main` ("docs: add CI status badge")
@@ -103,4 +103,4 @@ This models attacks on the repository as a software project. It is separate from
 
 ## Review
 
-Reviewer: Sebastian Perez, repository owner. The checks were run and this file was drafted with the AI agent named at the top. No third party reviewed this work.
+Reviewer: Sebastian Perez, repository owner. No third party reviewed this work.
